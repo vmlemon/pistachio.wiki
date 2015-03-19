@@ -8,3 +8,8 @@
 ``/home/tyson/pistachio/user/apps/syslaunch/libdex/sha1.cc:134: multiple definition of `environ'``<br/>
 ``syslaunch.o:/home/tyson/pistachio/user/apps/syslaunch/syslaunch.cc:35: first defined here``<br/>
 ``make: *** [syslaunch] Error 1``
+* Temporarily disabled building syslaunch.cc:
+``crt0-ia32.o: In function `_start':``
+``/home/tyson/pistachio/user/apps/syslaunch/crt0-ia32.S:41: undefined reference to `main'``
+It seems that there's a conflict in the definition of main():
+```int main(void)```, vs ``int main(int argc, char** argv)`` - we can probably just rename their version
