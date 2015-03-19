@@ -14,3 +14,4 @@
 
 It seems that there's a conflict in the definition of main():
 ```int main(void)```, vs ``int main(int argc, char** argv)`` - we can probably just rename their version
+* Ended up moving sha1.cc into user/lib/io, so it gets built as part of the libc, without complaints...
