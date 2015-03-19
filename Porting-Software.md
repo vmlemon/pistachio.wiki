@@ -15,3 +15,10 @@
 It seems that there's a conflict in the definition of main():
 ```int main(void)```, vs ``int main(int argc, char** argv)`` - we can probably just rename their version
 * Ended up moving sha1.cc into user/lib/io, so it gets built as part of the libc, without complaints...
+
+Let's try Leb128.cc:
+``In file included from libdex/Leb128.h:24:0,``
+``                 from libdex/Leb128.cc:21:``
+``libdex/DexFile.h:44:24: fatal error: cutils/log.h: No such file or directory``
+`` #include "cutils/log.h"``
+``                        ^``
